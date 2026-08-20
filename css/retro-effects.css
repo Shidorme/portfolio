@@ -1,0 +1,238 @@
+/* ==========================================================================
+   RETRO EFFECTS & PS2 HUD AESTHETICS (URBAN / SPRAY / CRT SCANLINES)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CRT SCANLINES & NOISE OVERLAY
+   -------------------------------------------------------------------------- */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.02),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.02)
+  );
+  background-size: 100% 3px, 6px 100%;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+body.scanlines-off .crt-overlay {
+  display: none;
+}
+
+/* Efeito de Vinheta Retrô nas Bordas da Tela */
+.crt-vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   2. TEXTURAS DE SPRAY / GRAFITE / GRUNGE (100% SVG / CSS PROCEDURAL)
+   -------------------------------------------------------------------------- */
+.urban-spray-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.urban-spray-bg::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 183, 3, 0.3) 0%, rgba(251, 133, 0, 0.1) 40%, transparent 70%);
+  filter: blur(40px);
+}
+
+.urban-spray-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  left: -5%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(56, 176, 0, 0.25) 0%, rgba(46, 125, 50, 0.08) 50%, transparent 70%);
+  filter: blur(50px);
+}
+
+/* --------------------------------------------------------------------------
+   3. RETRO HUD CORNERS & TARGET BRACKETS
+   -------------------------------------------------------------------------- */
+.hud-corner-bracket {
+  position: relative;
+}
+
+.hud-corner-bracket::before,
+.hud-corner-bracket::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud-corner-bracket::before {
+  top: -2px;
+  left: -2px;
+  border-top: 2px solid var(--accent-yellow);
+  border-left: 2px solid var(--accent-yellow);
+}
+
+.hud-corner-bracket::after {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 2px solid var(--accent-yellow);
+  border-right: 2px solid var(--accent-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   4. ESTILO DE BOTÕES E GAUGE BARS ESTILO GAME
+   -------------------------------------------------------------------------- */
+.stat-pill {
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  background: #11151c;
+  border: 1px solid var(--border-hud);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-pill.green {
+  border-color: var(--accent-hood-green);
+  color: var(--accent-hood-green);
+  background: rgba(56, 176, 0, 0.08);
+}
+
+.stat-pill.yellow {
+  border-color: var(--accent-amber);
+  color: var(--accent-yellow);
+  background: rgba(255, 183, 3, 0.08);
+}
+
+/* Efeito de Scanline e Flicker ao Carregar */
+@keyframes crt-flicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+body {
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   5. ANIMAÇÕES DE REVELAÇÃO (INTERSECTION OBSERVER)
+   -------------------------------------------------------------------------- */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delays para grids */
+.reveal-item:nth-child(2) { transition-delay: 0.1s; }
+.reveal-item:nth-child(3) { transition-delay: 0.2s; }
+.reveal-item:nth-child(4) { transition-delay: 0.3s; }
+.reveal-item:nth-child(5) { transition-delay: 0.4s; }
+
+/* --------------------------------------------------------------------------
+   6. PRINT STYLES (IMPRESSÃO DE CURRÍCULO LIMPO)
+   -------------------------------------------------------------------------- */
+@media print {
+  .top-hud-bar,
+  .header-nav,
+  .crt-overlay,
+  .crt-vignette,
+  .hero-actions,
+  .sfx-toggle-btn,
+  .hud-modal-overlay {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .main-wrapper {
+    padding-top: 0 !important;
+  }
+
+  .section-container {
+    padding: 1.5rem 0 !important;
+  }
+
+  .section-title {
+    color: #000000 !important;
+    text-shadow: none !important;
+    font-size: 1.8rem !important;
+  }
+
+  .hero-name {
+    color: #000000 !important;
+    text-shadow: none !important;
+    font-size: 2.5rem !important;
+  }
+
+  .metric-hud-card,
+  .about-card,
+  .timeline-content-card,
+  .skills-category-card,
+  .cert-hud-card,
+  .edu-hud-card,
+  .contact-card-box {
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .timeline-wrap::before {
+    background: #cccccc !important;
+  }
+
+  .timeline-node {
+    background: #ffffff !important;
+    border-color: #333333 !important;
+    box-shadow: none !important;
+  }
+}

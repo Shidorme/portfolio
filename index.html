@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hugo Fraguela | Operações, E-commerce, Automação & Dados</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Portfólio profissional de Hugo Fraguela. Especialista em Operações de E-commerce, Automação com Google Sheets & Apps Script, KPIs e Dashboards no Looker Studio & BigQuery.">
+  <meta name="author" content="Hugo Fraguela">
+  <meta name="keywords" content="Hugo Fraguela, Operações, E-commerce, Automação, Google Apps Script, Google Sheets, BigQuery, Looker Studio, KPIs, Logística">
+  <meta property="og:title" content="Hugo Fraguela | Operações, E-commerce, Automação & Dados">
+  <meta property="og:description" content="Especialista em estruturação de processos, automação de dados e eficiência operacional em e-commerce.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Bebas Neue (Urban Title), Rajdhani (HUD/Game Tech), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos Principais -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/retro-effects.css">
+</head>
+<body>
+
+  <!-- Efeitos de Scanline e Vinheta CRT Retrô -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+
+  <!-- HUD BAR SUPERIOR (STATUS EM TEMPO REAL) -->
+  <aside class="top-hud-bar" aria-label="Status do Sistema HUD">
+    <div class="hud-ticker">
+      <div class="hud-status-indicator">
+        <span class="pulse-dot"></span>
+        <span>SISTEMA: OPERAÇÃO ATIVA</span>
+      </div>
+      <div class="hud-location">
+        <span>LOC: SÃO PAULO, SP - BRASIL</span>
+      </div>
+    </div>
+    <div class="hud-controls">
+      <span id="hud-live-clock">SP [00:00:00]</span>
+      <button id="sfx-toggle" class="sfx-toggle-btn" type="button" title="Alternar efeitos sonoros">
+        <span>🔊</span> SFX: [ON]
+      </button>
+    </div>
+  </aside>
+
+  <!-- HEADER & NAVEGAÇÃO FIXA (MENU DE PAUSA RETRÔ) -->
+  <header class="header-nav" id="main-header">
+    <div class="nav-container">
+      <!-- Logo Hugo Fraguela -->
+      <a href="#hero" class="brand-logo" id="nav-brand-logo">
+        <span class="brand-title">HUGO FRAGUELA</span>
+        <span class="brand-subtitle">OPERAÇÕES ▸ DADOS ▸ AUTOMAÇÃO</span>
+      </a>
+
+      <!-- Menu Horizontal de Pausa -->
+      <nav aria-label="Navegação Principal">
+        <ul class="pause-menu-list">
+          <li class="nav-item"><a href="#sobre" class="nav-link"><span class="nav-arrow">▸</span>SOBRE</a></li>
+          <li class="nav-item"><a href="#destaques" class="nav-link"><span class="nav-arrow">▸</span>NÚMEROS</a></li>
+          <li class="nav-item"><a href="#experiencia" class="nav-link"><span class="nav-arrow">▸</span>EXPERIÊNCIA</a></li>
+          <li class="nav-item"><a href="#competencias" class="nav-link"><span class="nav-arrow">▸</span>COMPETÊNCIAS</a></li>
+          <li class="nav-item"><a href="#certificacoes" class="nav-link"><span class="nav-arrow">▸</span>CERTIFICAÇÕES</a></li>
+          <li class="nav-item"><a href="#formacao" class="nav-link"><span class="nav-arrow">▸</span>FORMAÇÃO</a></li>
+          <li class="nav-item"><a href="#contato" class="nav-link"><span class="nav-arrow">▸</span>CONTATO</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão de Ação Rápida no Header -->
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a href="https://www.linkedin.com/in/hugofraguela" target="_blank" rel="noopener noreferrer" class="nav-cta-btn" id="nav-btn-linkedin">
+          <span>CONNECT</span> ▸
+        </a>
+        <button class="mobile-menu-btn" id="mobile-toggle-btn" aria-label="Abrir Menu Mobile" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-wrapper">
+
+    <!-- ====================================================================
+         1. HERO SECTION (MISSION BRIEFING)
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="urban-spray-bg" aria-hidden="true"></div>
+      
+      <div class="hero-grid">
+        <!-- Coluna Esquerda: Texto e Ações -->
+        <div class="hero-text-content">
+          <div class="hero-badge-row">
+            <span class="hero-hud-badge green"><span class="pulse-dot"></span> DISPONÍVEL PARA PROJETOS</span>
+            <span class="hero-hud-badge accent">MBA E-COMMERCE & IA (SENAI)</span>
+            <span class="hero-hud-badge">SÃO PAULO, SP</span>
+          </div>
+
+          <h1 class="hero-name">HUGO FRAGUELA</h1>
+
+          <div class="hero-tagline-box">
+            <p class="hero-tagline">
+              Operações & Processos <span class="sep">/</span> 
+              Automação (Apps Script & Sheets) <span class="sep">/</span> 
+              KPIs, Dados & Performance <span class="sep">/</span> 
+              E-commerce
+            </p>
+          </div>
+
+          <p class="hero-impact">
+            Transformando gargalos operacionais em fluxos automatizados, escaláveis e guiados por dados confiáveis de ponta a ponta.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://www.linkedin.com/in/hugofraguela" target="_blank" rel="noopener noreferrer" class="btn-hud-primary" id="hero-btn-linkedin">
+              <span>FALAR NO LINKEDIN</span> ▸
+            </a>
+            <a href="mailto:hugoqueiroz98@hotmail.com" class="btn-hud-secondary" id="hero-btn-email">
+              <span>ENVIAR EMAIL</span>
+            </a>
+            <button type="button" class="btn-hud-secondary" data-open-modal="cv-modal" id="hero-btn-cv">
+              <span>BAIXAR CV</span> 📄
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: HUD Radar & Atributos Operacionais -->
+        <div class="hero-hud-card hud-corner-bracket">
+          <div class="hud-card-header">
+            <span>PERFIL OPERACIONAL // HUD STATS</span>
+            <span style="color: var(--accent-hood-green);">SLA 99.8%</span>
+          </div>
+
+          <div class="hud-stats-list">
+            <!-- Stat 1 -->
+            <div class="hud-stat-item">
+              <div class="hud-stat-label">
+                <span>Eficiência Operacional & Logística</span>
+                <span class="value">98%</span>
+              </div>
+              <div class="hud-meter-bar">
+                <div class="hud-meter-fill green" data-target-width="98%"></div>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="hud-stat-item">
+              <div class="hud-stat-label">
+                <span>Automação (Apps Script & Sheets)</span>
+                <span class="value">95%</span>
+              </div>
+              <div class="hud-meter-bar">
+                <div class="hud-meter-fill" data-target-width="95%"></div>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="hud-stat-item">
+              <div class="hud-stat-label">
+                <span>Engenharia de KPIs & Looker Studio</span>
+                <span class="value">92%</span>
+              </div>
+              <div class="hud-meter-bar">
+                <div class="hud-meter-fill" data-target-width="92%"></div>
+              </div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="hud-stat-item">
+              <div class="hud-stat-label">
+                <span>Google Cloud & BigQuery</span>
+                <span class="value">88%</span>
+              </div>
+              <div class="hud-meter-bar">
+                <div class="hud-meter-fill" data-target-width="88%"></div>
+              </div>
+            </div>
+
+            <!-- Stat 5 -->
+            <div class="hud-stat-item">
+              <div class="hud-stat-label">
+                <span>Padronização & Redução de Retrabalho</span>
+                <span class="value">99%</span>
+              </div>
+              <div class="hud-meter-bar">
+                <div class="hud-meter-fill green" data-target-width="99%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-profile-footer">
+            <span>EXPERIÊNCIA: +3 ANOS LOGÍSTICA</span>
+            <span>STATUS: LÍDER DE EXPEDIÇÃO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. DESTAQUES / NÚMEROS (ANIMATED HUD METRICS)
+         ==================================================================== -->
+    <section class="section-container tight" id="destaques">
+      <div class="metrics-grid">
+        <!-- Card 1 -->
+        <div class="metric-hud-card reveal-item hud-corner-bracket">
+          <div class="metric-icon-wrap">⚡</div>
+          <div class="metric-number">
+            <span class="sign">+</span><span class="counter-number" data-target="3" data-prefix="" data-suffix="">3</span>
+          </div>
+          <div class="metric-label">Anos de Experiência</div>
+          <p class="metric-desc">Atuação direta na gestão, expedição e liderança de operações de e-commerce e logística.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="metric-hud-card reveal-item hud-corner-bracket">
+          <div class="metric-icon-wrap">📈</div>
+          <div class="metric-number">
+            <span class="sign">~</span><span class="counter-number" data-target="50" data-prefix="" data-suffix="%">50%</span>
+          </div>
+          <div class="metric-label">Ganho de Eficiência</div>
+          <p class="metric-desc">Otimização e padronização contínua de fluxos operacionais e tempos de resposta.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="metric-hud-card reveal-item hud-corner-bracket">
+          <div class="metric-icon-wrap">🎯</div>
+          <div class="metric-number">
+            <span class="sign">~</span><span class="counter-number" data-target="80" data-prefix="" data-suffix="%">80%</span>
+          </div>
+          <div class="metric-label">Redução de Erros</div>
+          <p class="metric-desc">Mitigação de falhas e eliminação de retrabalho com checagens estruturadas.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="metric-hud-card reveal-item hud-corner-bracket">
+          <div class="metric-icon-wrap">⚙️</div>
+          <div class="metric-number">
+            <span class="sign">100</span><span style="color: var(--accent-hood-green); font-size: 2.2rem;">%</span>
+          </div>
+          <div class="metric-label">Automação de Rotinas</div>
+          <p class="metric-desc">Eliminação de tarefas manuais repetitivas via integração ERP, Sheets e Apps Script.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. SOBRE / RESUMO EXECUTIVO (DOSSIÊ OPERACIONAL)
+         ==================================================================== -->
+    <section class="section-container" id="sobre">
+      <div class="section-header reveal-item">
+        <div class="section-tag">DOSSIÊ // VISÃO GERAL</div>
+        <h2 class="section-title">SOBRE <span class="highlight">HUGO FRAGUELA</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-grid">
+        <!-- Card 1: Foco Operacional & Logística -->
+        <div class="about-card reveal-item hud-corner-bracket">
+          <h3 class="about-card-title">
+            <span>📦</span> Eficiência & Padronização de Processos
+          </h3>
+          <p class="about-text">
+            Atuo na estruturação e evolução contínua de operações de e-commerce, com foco intransigente em eficiência, cumprimento de SLAs e padronização de processos.
+          </p>
+          <p class="about-text">
+            Com mais de 3 anos de experiência sólida em logística, lidero melhorias de fluxo ponta a ponta e desenvolvo soluções que eliminam atividades manuais e reduzem retrabalho, transformando rotinas operacionais em processos estruturados, rastreáveis e escaláveis.
+          </p>
+          <div class="about-highlights">
+            <div class="about-highlight-item">
+              <span class="icon">✓</span>
+              <span>Liderança direta de rotinas de expedição com alta demanda e priorização inteligente.</span>
+            </div>
+            <div class="about-highlight-item">
+              <span class="icon">✓</span>
+              <span>Construção de rotinas à prova de falhas com auditoria e controle de SLA em tempo real.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Automação, Dados & BI -->
+        <div class="about-card reveal-item hud-corner-bracket">
+          <h3 class="about-card-title">
+            <span>📊</span> Engenharia de Dados, Automação & IA
+          </h3>
+          <p class="about-text">
+            Estruturo bases de dados avançadas em <strong>Google Sheets</strong> e <strong>Google Apps Script</strong>, integrando dados de ERP e múltiplas fontes para gerar inteligência de negócios.
+          </p>
+          <p class="about-text">
+            Construo indicadores confiáveis e dashboards de alta visibilidade no <strong>Looker Studio</strong> e <strong>BigQuery (Google Cloud)</strong>, capacitando a liderança com visões claras de backlog, produtividade e rentabilidade.
+          </p>
+          <div class="about-highlights">
+            <div class="about-highlight-item">
+              <span class="icon">✓</span>
+              <span>Desenvolvimento de automações personalizadas conectando ERP e planilhas dinâmicas.</span>
+            </div>
+            <div class="about-highlight-item">
+              <span class="icon">✓</span>
+              <span>Atualmente cursando MBA em E-commerce com Inteligência Artificial pelo SENAI.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. EXPERIÊNCIA PROFISSIONAL (MISSION LOG / VERTICAL TIMELINE)
+         ==================================================================== -->
+    <section class="section-container" id="experiencia">
+      <div class="section-header reveal-item">
+        <div class="section-tag">TRAJETÓRIA // MISSION LOG</div>
+        <h2 class="section-title">EXPERIÊNCIA <span class="highlight">PROFISSIONAL</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="timeline-wrap">
+
+        <!-- 1. Geomembrana Geossintéticos - Líder de Expedição Pleno -->
+        <div class="timeline-item current reveal-item">
+          <div class="timeline-node">
+            <div class="timeline-node-inner"></div>
+          </div>
+          <div class="timeline-content-card hud-corner-bracket">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-company">Geomembrana Geossintéticos</h3>
+                <h4 class="timeline-role">Líder de Expedição Pleno</h4>
+              </div>
+              <span class="timeline-period current">MAI/2026 – ATUAL [STATUS: ATIVO]</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Lidero a operação completa de e-commerce, englobando expedição diária, priorização de despachos e controle rigoroso de SLA.</li>
+              <li>Estruturei e padronizei fluxos operacionais, resultando em um <strong>aumento de ~50% na eficiência</strong> operacional e <strong>redução de ~80% nos erros</strong> de processo.</li>
+              <li>Desenvolvi e implementei automações em <strong>Google Sheets e Google Apps Script</strong> integrando fluxos de dados do ERP.</li>
+              <li>Eliminei tarefas manuais repetitivas através da criação de layouts e pipelines de trabalho automatizados.</li>
+              <li>Estruturei monitoramento contínuo de backlog, produtividade de equipe e indicadores de desempenho através de dashboards interativos no <strong>Looker Studio</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Geomembrana Geossintéticos - Assistente de Logística -->
+        <div class="timeline-item reveal-item">
+          <div class="timeline-node">
+            <div class="timeline-node-inner"></div>
+          </div>
+          <div class="timeline-content-card hud-corner-bracket">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-company">Geomembrana Geossintéticos</h3>
+                <h4 class="timeline-role">Assistente de Logística</h4>
+              </div>
+              <span class="timeline-period">NOV/2024 – JUN/2026</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Gestão de despachos e coordenação de rotinas de separação e expedição de pedidos.</li>
+              <li>Estruturação e organização de inventários rotativos e otimização de espaço físico de armazenagem.</li>
+              <li>Apoio direto na implementação de novas rotinas de conferência para redução de divergências.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Geomembrana Geossintéticos - Auxiliar de Logística -->
+        <div class="timeline-item reveal-item">
+          <div class="timeline-node">
+            <div class="timeline-node-inner"></div>
+          </div>
+          <div class="timeline-content-card hud-corner-bracket">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-company">Geomembrana Geossintéticos</h3>
+                <h4 class="timeline-role">Auxiliar de Logística</h4>
+              </div>
+              <span class="timeline-period">JAN/2024 – NOV/2024</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Execução de atividades operacionais de movimentação, conferência de notas fiscais e separação de materiais.</li>
+              <li>Suporte no atendimento de pedidos urgentes e cumprimento de cronogramas de entrega.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Unika Logística - Auxiliar de Logística -->
+        <div class="timeline-item reveal-item">
+          <div class="timeline-node">
+            <div class="timeline-node-inner"></div>
+          </div>
+          <div class="timeline-content-card hud-corner-bracket">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-company">Unika Logística</h3>
+                <h4 class="timeline-role">Auxiliar de Logística</h4>
+              </div>
+              <span class="timeline-period">NOV/2022 – OUT/2023</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Monitoramento e análise de frota e rastreamento de entregas de ponta a ponta.</li>
+              <li>Estruturação de tabelas de preços, cálculo de prazos e rotas logísticas otimizadas.</li>
+              <li>Apoio analítico à análise de rentabilidade operacional por rota e cliente.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. Dufry do Brasil Duty Free Shop - Caixa -->
+        <div class="timeline-item reveal-item">
+          <div class="timeline-node">
+            <div class="timeline-node-inner"></div>
+          </div>
+          <div class="timeline-content-card hud-corner-bracket">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-company">Dufry do Brasil Duty Free Shop</h3>
+                <h4 class="timeline-role">Caixa</h4>
+              </div>
+              <span class="timeline-period">JUL/2019 – DEZ/2019</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Atendimento a clientes internacionais e nacionais no Aeroporto Internacional de Guarulhos.</li>
+              <li>Operações de câmbio, fechamento financeiro de caixa com alta precisão e conformidade aduaneira.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. COMPETÊNCIAS & HABILIDADES (SKILL GAUGES & BADGES)
+         ==================================================================== -->
+    <section class="section-container" id="competencias">
+      <div class="section-header reveal-item">
+        <div class="section-tag">HABILIDADES // ARSENAL TÉCNICO</div>
+        <h2 class="section-title">COMPETÊNCIAS & <span class="highlight">TECNOLOGIAS</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="skills-wrapper">
+        <!-- Coluna 1: Ferramentas & Tech -->
+        <div class="skills-category-card reveal-item hud-corner-bracket">
+          <h3 class="skills-category-title">
+            <span>FERRAMENTAS & TECH</span>
+            <span style="color: var(--accent-hood-green); font-size: 0.85rem;">[STACK CORE]</span>
+          </h3>
+          <div class="skills-badges-wrap">
+            <div class="skill-tag"><span>☁️</span> Google Cloud Platform (GCP)</div>
+            <div class="skill-tag"><span>🗄️</span> BigQuery</div>
+            <div class="skill-tag"><span>📊</span> Looker Studio</div>
+            <div class="skill-tag"><span>📑</span> Google Sheets Avançado</div>
+            <div class="skill-tag"><span>⚙️</span> Google Apps Script</div>
+            <div class="skill-tag"><span>🔄</span> Integrações de ERP</div>
+            <div class="skill-tag"><span>🔍</span> Análise de Dados & SQL</div>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Áreas de Especialização & Idiomas -->
+        <div class="skills-category-card reveal-item hud-corner-bracket">
+          <h3 class="skills-category-title">
+            <span>ÁREAS ESTRATÉGICAS</span>
+            <span style="color: var(--accent-amber); font-size: 0.85rem;">[DOMÍNIO]</span>
+          </h3>
+          <div class="skills-badges-wrap">
+            <div class="skill-tag green"><span>🎯</span> Operações & Processos</div>
+            <div class="skill-tag green"><span>🛒</span> E-commerce & Logística</div>
+            <div class="skill-tag green"><span>📈</span> KPIs & Performance</div>
+            <div class="skill-tag green"><span>🤖</span> Aplicações de IA</div>
+            <div class="skill-tag green"><span>✈️</span> Regulamentação Aeronáutica</div>
+            <div class="skill-tag green"><span>📐</span> Padronização de Fluxos</div>
+          </div>
+
+          <h3 class="skills-category-title" style="margin-top: 2rem;">
+            <span>IDIOMAS</span>
+            <span style="color: var(--accent-yellow); font-size: 0.85rem;">[FLUÊNCIA]</span>
+          </h3>
+          <div class="languages-list">
+            <!-- Inglês -->
+            <div class="lang-item">
+              <div class="lang-info">
+                <span>Inglês</span>
+                <span class="level">Full Professional (Avançado/Fluente)</span>
+              </div>
+              <div class="lang-level-meter">
+                <div class="lang-meter-block filled"></div>
+                <div class="lang-meter-block filled"></div>
+                <div class="lang-meter-block filled"></div>
+                <div class="lang-meter-block filled"></div>
+                <div class="lang-meter-block filled"></div>
+              </div>
+            </div>
+
+            <!-- Espanhol -->
+            <div class="lang-item">
+              <div class="lang-info">
+                <span>Espanhol</span>
+                <span class="level">Elementary (Básico/Funcional)</span>
+              </div>
+              <div class="lang-level-meter">
+                <div class="lang-meter-block filled"></div>
+                <div class="lang-meter-block filled"></div>
+                <div class="lang-meter-block"></div>
+                <div class="lang-meter-block"></div>
+                <div class="lang-meter-block"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CERTIFICAÇÕES (GRID DE BADGES HUD)
+         ==================================================================== -->
+    <section class="section-container" id="certificacoes">
+      <div class="section-header reveal-item">
+        <div class="section-tag">CREDENCIAIS // VERIFICADAS</div>
+        <h2 class="section-title">CERTIFICAÇÕES & <span class="highlight">SKILL BADGES</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="certs-grid">
+        <!-- Cert 1 -->
+        <div class="cert-hud-card reveal-item hud-corner-bracket">
+          <div class="cert-top-row">
+            <span class="cert-badge-pill">Google Cloud</span>
+            <span class="cert-icon">☁️</span>
+          </div>
+          <div>
+            <h3 class="cert-name">Understanding Your Google Cloud Costs</h3>
+            <p class="cert-issuer">Google Cloud Platform • FinOps & Cloud Management</p>
+          </div>
+        </div>
+
+        <!-- Cert 2 -->
+        <div class="cert-hud-card reveal-item hud-corner-bracket">
+          <div class="cert-top-row">
+            <span class="cert-badge-pill">Analytics</span>
+            <span class="cert-icon">📊</span>
+          </div>
+          <div>
+            <h3 class="cert-name">Dashboards com Google Looker Studio</h3>
+            <p class="cert-issuer">Google • Visualização de Dados & Engenharia de KPIs</p>
+          </div>
+        </div>
+
+        <!-- Cert 3 -->
+        <div class="cert-hud-card reveal-item hud-corner-bracket">
+          <div class="cert-top-row">
+            <span class="cert-badge-pill">Skill Badge</span>
+            <span class="cert-icon">🗄️</span>
+          </div>
+          <div>
+            <h3 class="cert-name">Derive Insights from BigQuery Data</h3>
+            <p class="cert-issuer">Google Cloud • SQL Avançado & Data Warehousing</p>
+          </div>
+        </div>
+
+        <!-- Cert 4 -->
+        <div class="cert-hud-card reveal-item hud-corner-bracket">
+          <div class="cert-top-row">
+            <span class="cert-badge-pill">Inteligência Artificial</span>
+            <span class="cert-icon">🤖</span>
+          </div>
+          <div>
+            <h3 class="cert-name">Fluência - Fundamentos da Inteligência Artificial</h3>
+            <p class="cert-issuer">IA Fundamentals • Modelos, Aplicações & Automação</p>
+          </div>
+        </div>
+
+        <!-- Cert 5 -->
+        <div class="cert-hud-card reveal-item hud-corner-bracket">
+          <div class="cert-top-row">
+            <span class="cert-badge-pill">Skill Badge</span>
+            <span class="cert-icon">📈</span>
+          </div>
+          <div>
+            <h3 class="cert-name">Get Started with Looker</h3>
+            <p class="cert-issuer">Google Cloud • Business Intelligence & Modelagem</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. FORMAÇÃO ACADÊMICA & PUBLICAÇÃO
+         ==================================================================== -->
+    <section class="section-container" id="formacao">
+      <div class="section-header reveal-item">
+        <div class="section-tag">ACADÊMICO // PESQUISA</div>
+        <h2 class="section-title">FORMAÇÃO & <span class="highlight">PUBLICAÇÃO</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="education-pub-grid">
+        <!-- Coluna Esquerda: Formação Acadêmica -->
+        <div class="edu-card-list">
+
+          <!-- 1. MBA -->
+          <div class="edu-hud-card reveal-item hud-corner-bracket">
+            <span class="edu-badge-status active">EM ANDAMENTO (2025–2027)</span>
+            <h3 class="edu-degree">MBA E-Commerce & Inteligência Artificial</h3>
+            <div class="edu-institution">SESI SENAI Catalão</div>
+            <div class="edu-period">Especialização em transformação digital de canais de venda, automações generativas e logística de e-commerce.</div>
+          </div>
+
+          <!-- 2. Bacharelado Ciência de Dados -->
+          <div class="edu-hud-card reveal-item hud-corner-bracket">
+            <span class="edu-badge-status active">EM ANDAMENTO (2026–2032)</span>
+            <h3 class="edu-degree">Bacharelado em Ciência de Dados</h3>
+            <div class="edu-institution">Universidade Virtual do Estado de São Paulo (Univesp)</div>
+            <div class="edu-period">Estatística, modelagem computacional, bancos de dados relacionais e distribuídos e machine learning.</div>
+          </div>
+
+          <!-- 3. Tecnólogo Logística Aeroportuária -->
+          <div class="edu-hud-card reveal-item hud-corner-bracket">
+            <span class="edu-badge-status">CONCLUÍDO (2020–2022)</span>
+            <h3 class="edu-degree">Tecnólogo em Logística Aeroportuária</h3>
+            <div class="edu-institution">FATEC Guarulhos</div>
+            <div class="edu-period">Gestão da cadeia de suprimentos, supply chain internacional, modais de transporte e controle alfandegário.</div>
+          </div>
+
+          <!-- 4. Aviação Civil -->
+          <div class="edu-hud-card reveal-item hud-corner-bracket">
+            <span class="edu-badge-status">CONCLUÍDO (2018–2021)</span>
+            <h3 class="edu-degree">Aviação Civil</h3>
+            <div class="edu-institution">Universidade Anhembi Morumbi</div>
+            <div class="edu-period">Regulamentações aeronáuticas, infraestrutura aeroportuária, segurança operacional e gestão de tráfego aéreo.</div>
+          </div>
+
+        </div>
+
+        <!-- Coluna Direita: Publicação Científica -->
+        <div class="publication-card reveal-item hud-corner-bracket">
+          <div>
+            <div class="pub-tag">
+              <span>📄</span> PUBLICAÇÃO CIENTÍFICA / ARTIGO
+            </div>
+            <h3 class="pub-title">
+              "Transporte Aéreo de Cargas nos Assentos de Passageiros na Pandemia: Uma Análise do setor Aéreo em Tempos de Pandemia - COVID 19"
+            </h3>
+            <p class="pub-desc">
+              Pesquisa aprofundada examinando as adaptações estruturais e logísticas (flights "preighter") adotadas pela indústria de transporte de cargas para suprir a demanda global de suprimentos médicos e e-commerce durante o fechamento de fronteiras sanitárias.
+            </p>
+          </div>
+          <div class="pub-badge-footer">
+            <span>✈️ FOCO: LOGÍSTICA DE CARGAS & ADAPTAÇÃO OPERACIONAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. CONTATO / FOOTER (MISSION COMPLETE)
+         ==================================================================== -->
+    <footer class="contact-section" id="contato">
+      <div class="section-container">
+        <div class="contact-card-box hud-corner-bracket reveal-item">
+          <div class="contact-grid">
+            <!-- Esquerda: Chamada -->
+            <div>
+              <div class="section-tag" style="margin-bottom: 0.75rem;">CONTATO DIRETO</div>
+              <h2 class="contact-callout-title">VAMOS ESTRUTURAR A SUA OPERAÇÃO?</h2>
+              <p class="contact-callout-text">
+                Disponível para oportunidades estratégicas, liderança de operações de e-commerce e projetos de automação de processos e dados.
+              </p>
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="https://www.linkedin.com/in/hugofraguela" target="_blank" rel="noopener noreferrer" class="btn-hud-primary">
+                  <span>CONECTAR NO LINKEDIN</span> ▸
+                </a>
+                <button type="button" class="btn-hud-secondary" data-copy-email="hugoqueiroz98@hotmail.com">
+                  <span>COPIAR EMAIL</span> 📋
+                </button>
+              </div>
+            </div>
+
+            <!-- Direita: Canais Rápidos -->
+            <div class="contact-channels-list">
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/hugofraguela" target="_blank" rel="noopener noreferrer" class="contact-channel-item">
+                <div class="channel-icon">🔗</div>
+                <div class="channel-info">
+                  <span class="channel-type">LinkedIn Oficial</span>
+                  <span class="channel-value">linkedin.com/in/hugofraguela</span>
+                </div>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:hugoqueiroz98@hotmail.com" class="contact-channel-item">
+                <div class="channel-icon">✉️</div>
+                <div class="channel-info">
+                  <span class="channel-type">Email Direto</span>
+                  <span class="channel-value">hugoqueiroz98@hotmail.com</span>
+                </div>
+              </a>
+
+              <!-- Localização -->
+              <div class="contact-channel-item" style="cursor: default;">
+                <div class="channel-icon">📍</div>
+                <div class="channel-info">
+                  <span class="channel-type">Base Operacional</span>
+                  <span class="channel-value">São Paulo, SP - Brasil</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linha de Créditos & Retrô HUD Footer -->
+        <div class="footer-bottom">
+          <div class="footer-credits">
+            <span>© 2026 <strong style="color: #fff;">HUGO FRAGUELA</strong> — OPERAÇÕES, AUTOMAÇÃO & DADOS.</span>
+          </div>
+          <div>
+            <span>INSPIRED BY <span class="accent">EARLY 2000s PS2 PAUSE HUD</span> // 100% ORIGINAL ASSETS</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ====================================================================
+       MODAL: VISUALIZAÇÃO E DOWNLOAD DO CURRÍCULO
+       ==================================================================== -->
+  <div class="hud-modal-overlay" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cv-title">
+    <div class="hud-modal-box hud-corner-bracket">
+      <button class="modal-close-btn" id="cv-modal-close" aria-label="Fechar Modal">✕</button>
+      <h3 class="modal-title" id="modal-cv-title">CURRÍCULO // HUGO FRAGUELA</h3>
+      <p class="modal-text">
+        Você pode imprimir ou salvar em PDF diretamente o resumo profissional formatado para impressão limpa, ou entrar em contato direto via LinkedIn/Email.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-hud-primary" id="cv-print-btn" type="button">
+          <span>IMPRIMIR / SALVAR PDF</span> 🖨️
+        </button>
+        <a href="https://www.linkedin.com/in/hugofraguela" target="_blank" rel="noopener noreferrer" class="btn-hud-secondary">
+          <span>PERFIL NO LINKEDIN</span> ▸
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
